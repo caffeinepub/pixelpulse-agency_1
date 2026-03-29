@@ -1,0 +1,164 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.375rem;
+    /* PixelPulse Light Corporate Theme */
+    --background: 0.99 0 0;
+    --foreground: 0.18 0.04 255;
+    --card: 1.0 0 0;
+    --card-foreground: 0.18 0.04 255;
+    --popover: 1.0 0 0;
+    --popover-foreground: 0.18 0.04 255;
+    --primary: 0.18 0.04 255;
+    --primary-foreground: 1.0 0 0;
+    --secondary: 0.96 0.005 240;
+    --secondary-foreground: 0.18 0.04 255;
+    --muted: 0.96 0.005 240;
+    --muted-foreground: 0.5 0.01 255;
+    --accent: 0.55 0.22 255;
+    --accent-foreground: 1.0 0 0;
+    --destructive: 0.58 0.22 25;
+    --destructive-foreground: 1.0 0 0;
+    --border: 0.88 0.005 240;
+    --input: 0.88 0.005 240;
+    --ring: 0.55 0.22 255;
+    --chart-1: 0.55 0.22 255;
+    --chart-2: 0.62 0.19 210;
+    --chart-3: 0.72 0.15 160;
+    --chart-4: 0.65 0.18 300;
+    --chart-5: 0.7 0.17 40;
+    --sidebar: 0.97 0.005 240;
+    --sidebar-foreground: 0.18 0.04 255;
+    --sidebar-primary: 0.55 0.22 255;
+    --sidebar-primary-foreground: 1.0 0 0;
+    --sidebar-accent: 0.93 0.008 240;
+    --sidebar-accent-foreground: 0.18 0.04 255;
+    --sidebar-border: 0.88 0.005 240;
+    --sidebar-ring: 0.55 0.22 255;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-white text-foreground;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    overflow-x: hidden;
+    cursor: auto;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes countUp {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* ===== SCROLL REVEAL ===== */
+.pp-reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.pp-reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.pp-reveal-delay-1 {
+  transition-delay: 0.1s;
+}
+.pp-reveal-delay-2 {
+  transition-delay: 0.2s;
+}
+.pp-reveal-delay-3 {
+  transition-delay: 0.3s;
+}
+.pp-reveal-delay-4 {
+  transition-delay: 0.4s;
+}
+
+/* ===== PORTFOLIO HOVER ===== */
+.portfolio-item {
+  overflow: hidden;
+}
+.portfolio-item .portfolio-overlay {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.portfolio-item:hover .portfolio-overlay {
+  opacity: 1;
+}
+.portfolio-item img {
+  transition: transform 0.5s ease;
+}
+.portfolio-item:hover img {
+  transform: scale(1.05);
+}
+
+/* ===== TEAM CARD ===== */
+.team-card .social-links {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.team-card:hover .social-links {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== SERVICE CARD ===== */
+.service-card {
+  border: 1px solid #e5e7eb;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+}
+.service-card:hover {
+  border-color: #2563eb;
+  box-shadow: 0 10px 40px rgba(37, 99, 235, 0.12);
+  transform: translateY(-4px);
+}
+.service-card .arrow-link {
+  color: #2563eb;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: gap 0.2s;
+}
+.service-card:hover .arrow-link {
+  gap: 10px;
+}
